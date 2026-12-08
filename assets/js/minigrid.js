@@ -33,8 +33,7 @@
   function caseNote() {
     const m = sum.site.mean_daily_kwh;
     document.getElementById("case-note").innerHTML =
-      `Average demand: households <b>${PF.fmt(m["households_" + S.demand], 0)} kWh/day</b> · health centre <b>${PF.fmt(m["clinic_" + S.clinic], 1)}</b> · school <b>${PF.fmt(m.school, 1)}</b>. ` +
-      (S.demand === "high" ? "High use: households use electricity like grid-connected rural homes." : "Low use: households use less.");
+      `Demand: homes <b>${PF.fmt(m["households_" + S.demand], 0)} kWh/day</b> · health centre <b>${PF.fmt(m["clinic_" + S.clinic], 1)}</b> · school <b>${PF.fmt(m.school, 1)}</b>.`;
   }
 
   /* ---------- final design KPIs + cost charts ---------- */
@@ -90,9 +89,9 @@
 
   /* ---------- dispatch explorer ---------- */
   const MODE_TEXT = {
-    opt: () => "PyPSA's plan for the year, made knowing every hour's sun and demand in advance. It never cuts the clinic or school and keeps households within 5 % of their energy, partly by rationing them before cloudy spells. A real controller cannot do this.",
-    rule: () => `The same equipment run by a simple rule that does not know tomorrow: clinic and school first, then households, from solar and then the battery. No backup. Result: the clinic and school are cut for <b>${rule().plain_rule_critical_hours_cut} hours</b> this year.`,
-    backup: () => `The rule plus a <b>${PF.fmt(rule().backup_kw, 0)} kW</b> generator that serves only the clinic and school when the battery cannot: <b>${rule().backup_critical_hours_cut} hours</b> cut, using <b>${PF.fmt(rule().backup_litres_yr, 0)} litres</b> of diesel a year. This is the final design.`,
+    opt: () => "Knows every hour in advance: never cuts the clinic or school, but rations homes before cloudy spells. No real controller can.",
+    rule: () => `Same equipment, no forecast, clinic and school served first, no backup: they are cut for <b>${rule().plain_rule_critical_hours_cut} hours</b> a year.`,
+    backup: () => `Add a <b>${PF.fmt(rule().backup_kw, 0)} kW</b> backup generator for the clinic and school: <b>${rule().backup_critical_hours_cut} hours</b> cut, <b>${PF.fmt(rule().backup_litres_yr, 0)} litres</b> of diesel a year. The final design.`,
   };
   PF.seg(document.getElementById("mode-seg"), (v) => { S.mode = v; renderDispatch(); });
   PF.seg(document.getElementById("jump-seg"), async (v) => { const d = await loadCase(); S.week = presets(d)[v]; renderDispatch(); });
@@ -125,7 +124,7 @@
     const run = d[S.mode], s = run.series, sz = run.sizes, D = derive(s, sz.battery_kwh);
     document.getElementById("mode-story").innerHTML = MODE_TEXT[S.mode]();
 
-    document.getElementById("year-cap").textContent = (PF.dark() ? "Brighter" : "Darker") + " = fuller. Red ticks above a day: hours when the clinic and school were cut. The outlined week is shown below.";
+    document.getElementById("year-cap").textContent = (PF.dark() ? "Brighter" : "Darker") + " = fuller. Red ticks: clinic and school cut. Outlined: the week below.";
     // year map: SoC % by day x hour
     const z = Array.from({ length: 24 }, (_, h) => Array.from({ length: 365 }, (_, day) => +D.soc[day * 24 + h].toFixed(1)));
     const days = Array.from({ length: 365 }, (_, i) => i);

@@ -5,8 +5,6 @@
    TYPE    Archivo condensed 800 for display, Archivo for text
    LAYOUT  laptop: name bottom-left, shape right, switch bottom-right; phone: shape, name, switch */
 
-:root { --sw: #1f3fd1; --el: #b86a00; --el-mark: #f2a600; --card: #f4f5f7; --card-line: #e2e5ea; }
-:root[data-theme="dark"] { --sw: #7d97ff; --el: #ffb547; --el-mark: #ffb547; --card: #12151b; --card-line: #232833; }
 .home { background: var(--page); }
 .home .nav { position: fixed; left: 0; right: 0; background: color-mix(in srgb, var(--page) 70%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid transparent; transition: border-color .3s; }
 .home .nav.scrolled { border-bottom-color: var(--border); }
@@ -72,8 +70,6 @@ html.lenis, .lenis.lenis-smooth { scroll-behavior: auto !important; }
 a.card:hover { border-color: color-mix(in srgb, var(--hue) 55%, transparent); text-decoration: none; }
 .home[data-mode="both"] .card.s2, .home[data-mode="el"] .card.e2 { grid-column: span 2; }
 .card[hidden] { display: none; }
-.kind { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--ink-2); padding: 4px 10px 4px 8px; border-radius: 999px; border: 1px solid var(--card-line); }
-.kind::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--hue); }
 .card-body { margin-top: auto; }
 .card h3 { font-size: clamp(24px, 2.4vw, 32px); font-stretch: 78%; font-weight: 800; margin: 0 0 6px; line-height: 1; }
 .card p { font-size: 15.5px; color: var(--ink-2); margin: 0 0 6px; max-width: 46ch; line-height: 1.45; }
@@ -83,8 +79,6 @@ a.card:hover { border-color: color-mix(in srgb, var(--hue) 55%, transparent); te
 .metric.big b { font-size: clamp(56px, 6.4vw, 92px); }
 .metric small { font-size: 14px; color: var(--ink-2); max-width: 30ch; line-height: 1.35; }
 .metric small span { white-space: nowrap; }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-.tags span { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--hue) 12%, transparent); color: var(--ink); }
 .go { position: absolute; top: 22px; right: 22px; font-size: 14px; font-weight: 600; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
 .go::after { content: "→"; transition: transform .3s; }
 a.card:hover .go { color: var(--hue); }
@@ -157,8 +151,6 @@ a.card:hover .go::after { transform: translateX(4px); }
 .contact-big .line + .line { color: var(--ink-3); }
 .contact .btn { border-radius: 999px; padding: 14px 24px; font-size: 16px; }
 .contact .btn.primary { background: var(--ink); color: var(--page); border-color: var(--ink); }
-.foot { padding: 28px 0 40px; font-size: 14px; color: var(--ink-2); }
-.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
 
 @media (prefers-reduced-motion: reduce) {
   .ticker-track, .scroll-cue span, .viz * , .viz *::before { animation: none !important; }

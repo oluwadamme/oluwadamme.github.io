@@ -10,11 +10,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="assets/css/site.css">
-<script src="assets/js/site.js"></script>
+<link rel="stylesheet" href="assets/css/site.css?v=10">
+<link rel="stylesheet" href="assets/css/dash.css?v=10">
+<script src="assets/js/site.js?v=10"></script>
 <script src="assets/js/plotly.min.js" defer></script>
 </head>
-<body>
+<body class="dash">
 <nav class="nav" aria-label="Main">
   <div class="wrap">
     <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">DA</span><span class="brand-name">Damilola Adeniyi</span></a>
@@ -34,10 +35,13 @@
 <main class="wrap">
   <header class="page-head">
     <div class="crumbs"><a href="./">← Portfolio</a></div>
-    <p class="eyebrow">Off-grid power · techno-economic design</p>
-    <h1>A least-cost solar mini-grid for an off-grid Nigerian village</h1>
-    <p class="lede" id="mg-lede">Umon South, in Biase LGA, Cross River State, has no grid connection: about 312 households, a primary health centre and a primary school. What mix of solar panels, battery, inverter and diesel generator keeps the clinic and school on in every hour at the lowest cost per kWh?</p>
-    <p class="muted small">PyPSA linear optimisation with the HiGHS solver over all 8,760 hours of a typical year, PVGIS solar data and demand built from a World Bank household survey. Code, data and a 6-page IEEE-style paper: <a href="https://github.com/oluwadamme/village-minigrid">github.com/oluwadamme/village-minigrid</a>.</p>
+    <span class="kind">Electrical · off-grid power</span>
+    <h1>Solar mini-grid</h1>
+    <p class="lede">Umon South, Cross River State: about 312 homes, a clinic, a school and no grid. What is the cheapest mix of solar, battery and diesel that keeps the clinic and school on every hour?</p>
+    <div class="meta">
+      <div class="tags"><span>PyPSA</span><span>HiGHS</span><span>PVGIS</span><span>8,760 hours</span></div>
+      <a href="https://github.com/oluwadamme/village-minigrid">Code and paper</a>
+    </div>
   </header>
 
   <!-- global case picker -->
@@ -62,50 +66,51 @@
   <!-- final design -->
   <section class="panel" id="design">
     <div class="panel-head"><div>
-      <h3>The final design</h3>
-      <p class="sub">Sizes chosen by the optimiser, plus a small backup generator for the clinic and school, then run hour by hour without knowing tomorrow's weather. The cost per kWh delivered comes from that run.</p>
+      <h3>Final design</h3>
+      <p class="sub">Sized by the optimiser, then run hour by hour with no weather forecast.</p>
     </div></div>
     <div class="kpis" id="design-kpis"></div>
     <div class="grid-2" style="margin-top:18px">
       <div>
-        <h3 style="font-size:15px;margin:0">Delivered cost per kWh, by design</h3>
-        <p class="sub small" style="margin:2px 0 0">Each design optimised for the same demand and reliability target (households short of at most 5 % of their energy).</p>
+        <h3 style="font-size:15px;margin:0">Cost per kWh delivered, by design</h3>
         <div class="chart" id="c-lcoe" style="min-height:250px"></div>
       </div>
       <div>
-        <h3 style="font-size:15px;margin:0">Where the money goes (final design)</h3>
-        <p class="sub small" style="margin:2px 0 0">Yearly cost, with equipment annualised over its life at a 10 % real discount rate.</p>
+        <h3 style="font-size:15px;margin:0">Where the money goes, per year</h3>
         <div class="chart" id="c-cost" style="min-height:250px"></div>
       </div>
     </div>
-    <p class="src" id="design-src"></p>
+    <details class="more"><summary>More</summary>
+      <p class="sub small">Every design is optimised for the same demand and the same target: households short of at most 5 % of their energy. Equipment is annualised over its life at a 10 % real discount rate.</p>
+      <p class="src" id="design-src"></p>
+    </details>
   </section>
 
   <!-- dispatch explorer -->
   <section class="panel" id="dispatch">
     <div class="panel-head"><div>
-      <h3>Hourly dispatch explorer</h3>
-      <p class="sub">Every hour of the year for the final design. Click a day on the year map to open its week. Compare the optimiser, which knows the weather in advance, with a simple operating rule that does not.</p>
+      <h3>Every hour of the year</h3>
+      <p class="sub">Click a day to open its week.</p>
     </div></div>
     <div class="controls">
       <div class="control"><span>Operation</span>
         <div class="seg" id="mode-seg" role="group" aria-label="Operation">
-          <button data-v="opt" aria-pressed="false">Optimiser (knows the weather)</button>
-          <button data-v="rule" aria-pressed="true">Rule, no foresight</button>
-          <button data-v="backup" aria-pressed="false">Rule + backup generator</button>
+          <button data-v="opt" aria-pressed="false">Perfect forecast</button>
+          <button data-v="rule" aria-pressed="true">No forecast</button>
+          <button data-v="backup" aria-pressed="false">No forecast + backup</button>
         </div>
       </div>
       <div class="control"><span>Jump to</span>
         <div class="seg" id="jump-seg" role="group" aria-label="Jump to a week">
-          <button data-v="worst" aria-pressed="false">Worst week for the clinic</button>
-          <button data-v="sunny" aria-pressed="false">Sunniest week</button>
-          <button data-v="cloudy" aria-pressed="false">Cloudiest week</button>
+          <button data-v="worst" aria-pressed="false">Worst week</button>
+          <button data-v="sunny" aria-pressed="false">Sunniest</button>
+          <button data-v="cloudy" aria-pressed="false">Cloudiest</button>
         </div>
       </div>
     </div>
     <p class="story" id="mode-story"></p>
 
-    <h3 style="font-size:15px;margin:18px 0 0">Battery state of charge, every hour of the year</h3>
+    <h3 style="font-size:15px;margin:18px 0 0">Battery charge, all year</h3>
     <p class="sub small" id="year-cap" style="margin:2px 0 0"></p>
     <div class="chart" id="c-year" style="min-height:230px"></div>
 
@@ -123,28 +128,27 @@
   <!-- foresight -->
   <section class="panel" id="foresight">
     <div class="panel-head"><div>
-      <h3>The optimiser cheats a little, and how to fix it</h3>
-      <p class="sub">Knowing the weather, the optimiser keeps the clinic and school on by rationing households before cloudy spells. A real controller cannot. Run hour by hour with a simple rule (clinic and school served first), the same system cuts them for hundreds of hours a year. Two fixes, one trade-off:</p>
+      <h3>Forecast vs reality</h3>
+      <p class="sub">Without a forecast, the same system cuts the clinic and school for hundreds of hours. Two fixes:</p>
     </div></div>
     <div class="table-scroll" style="margin-top:12px"><table class="data" id="foresight-table"></table></div>
-    <p class="src" id="foresight-src"></p>
+    <details class="more"><summary>More</summary><p class="src" id="foresight-src"></p></details>
   </section>
 
   <!-- sensitivity -->
   <section class="panel" id="sensitivity">
     <div class="panel-head"><div>
       <h3>How far the answer holds</h3>
-      <p class="sub">56 extra optimisations, each re-run without foresight, moving one uncertain input at a time. Sensitivity runs use the low health-centre load; the household demand follows the switch above.</p>
+      <p class="sub">56 re-runs, one uncertain input at a time.</p>
     </div></div>
     <div class="grid-2" style="margin-top:12px">
       <div>
-        <h3 style="font-size:15px;margin:0">Diesel price: solar is insulated, diesel is not</h3>
+        <h3 style="font-size:15px;margin:0">Diesel price</h3>
         <div class="legend" id="diesel-legend"></div>
         <div class="chart" id="c-diesel"></div>
       </div>
       <div>
         <h3 style="font-size:15px;margin:0">What moves the cost per kWh</h3>
-        <p class="sub small" style="margin:2px 0 0">Range of the delivered cost across each input's tested values; the line marks the base case.</p>
         <div class="chart" id="c-tornado"></div>
       </div>
     </div>
@@ -160,14 +164,17 @@
       <div class="kpis" id="sweep-kpis"></div>
       <p class="sub small" id="sweep-note"></p>
     </div>
-    <p class="src" id="sens-src"></p>
+    <details class="more"><summary>More</summary>
+      <p class="sub small">Each run is re-simulated without a forecast and uses the low health-centre load; household demand follows the switch at the top. Tornado bars span each input's tested values; the line is the base case.</p>
+      <p class="src" id="sens-src"></p>
+    </details>
   </section>
 
   <!-- inputs -->
   <section class="panel" id="inputs">
     <div class="panel-head"><div>
-      <h3>The inputs: sun and demand</h3>
-      <p class="sub">A typical year of hourly solar output from PVGIS for the site, and an hourly demand profile built from appliance ownership and use in the World Bank's Multi-Tier Framework survey, plus published load lists for a Nigerian clinic and school.</p>
+      <h3>Sun and demand</h3>
+      <p class="sub">PVGIS solar year for the site; demand from the World Bank household survey.</p>
     </div></div>
     <div class="grid-2" style="margin-top:12px">
       <div>
@@ -180,37 +187,27 @@
         <div class="chart" id="c-demand"></div>
       </div>
     </div>
-    <details class="table-view"><summary>Cost inputs</summary><div class="table-scroll"><table class="data" id="cost-table"></table></div></details>
-  </section>
-
-  <section class="panel">
-    <h3>What this study does not do</h3>
-    <div class="grid-2" style="margin-top:8px">
-      <ul class="list" style="font-size:15px">
+    <details class="more"><summary>Cost inputs</summary><div class="table-scroll"><table class="data" id="cost-table"></table></div></details>
+    <details class="more"><summary>What this study does not do</summary>
+      <ul class="list">
         <li>One typical weather year: a run of bad rainy seasons is not tested.</li>
         <li>No site survey: demand comes from survey households elsewhere in Nigeria, and appliance use is the same every day.</li>
         <li>Global costs: ESMAP medians across many countries, not Nigerian quotes; no import duties, financing or subsidies.</li>
-      </ul>
-      <ul class="list" style="font-size:15px">
         <li>No network model: the village's LV network is a cost per customer only.</li>
         <li>No tariff study: whether households can afford the cost per kWh is not studied.</li>
         <li>Leans towards diesel: no generator minimum load or idle fuel, and 2021 battery prices, so the case for solar is if anything understated.</li>
       </ul>
-    </div>
+    </details>
   </section>
+
 </main>
 
-<footer class="titleblock">
+<footer class="foot">
   <div class="wrap">
-    <div class="tb">
-      <div><span class="k">Drawn by</span><b>Damilola Adeniyi</b></div>
-      <div><span class="k">Sheet</span>Solar mini-grid</div>
-      <div><span class="k">Back</span><a href="./">Portfolio</a></div>
-      <div class="wide"><span class="k">Next</span><a href="meter-trust.html">meter-trust: meter faults vs real load changes →</a></div>
-      <div><span class="k">Year</span><span id="year">2026</span></div>
-    </div>
+    <span>© <span id="year">2026</span> Damilola Adeniyi</span>
+    <a href="meter-trust.html">Next: meter-trust →</a>
   </div>
 </footer>
-<script src="assets/js/minigrid.js" defer></script>
+<script src="assets/js/minigrid.js?v=10" defer></script>
 </body>
 </html>

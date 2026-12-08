@@ -1,0 +1,51 @@
+/* DASHBOARDS  the home page's language around the same charts: near-black ground, rounded cards,
+   condensed display type, short captions. Method notes and limits fold away under "More". */
+
+.dash { --hue: var(--el-mark); }
+.dash .nav { background: color-mix(in srgb, var(--page) 72%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom-color: var(--border); }
+.dash .brand-mark { border-radius: 8px; }
+.dash .nav-links a { border-bottom: 0; padding: 8px 10px; }
+.dash .nav-links a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--el-mark); text-decoration-thickness: 2px; text-underline-offset: 7px; }
+
+/* ---------- header ---------- */
+.dash .page-head { padding: clamp(40px, 8vh, 88px) 0 clamp(18px, 3vh, 30px); }
+.dash .crumbs { margin-bottom: 22px; }
+.dash .page-head h1 { font-size: clamp(52px, 8.4vw, 120px); line-height: .88; font-stretch: 75%; font-weight: 800; letter-spacing: -0.02em; margin: 14px 0 18px; max-width: none; }
+.dash .page-head .lede { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; max-width: 50ch; margin: 0; }
+.dash .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 20px; }
+.dash .meta .tags { margin: 0; }
+.dash .meta a { font-weight: 600; color: var(--ink); text-decoration: none; }
+.dash .meta a::after { content: " →"; }
+.dash .meta a:hover { color: var(--el); }
+.dash .note { font-size: 14px; color: var(--ink-3); margin: 10px 0 0; }
+
+/* ---------- cards ---------- */
+.dash .panel { background: var(--card); border: 1px solid var(--card-line); border-radius: 22px; padding: clamp(18px, 2.4vw, 30px); margin: 0 0 18px; }
+.dash .panel-head h3, .dash .panel > h3 { font-size: clamp(24px, 2.4vw, 34px); line-height: 1.05; font-stretch: 75%; font-weight: 800; margin: 0; }
+.dash .panel .sub { font-size: 15px; }
+.dash .panel h3[style] { font-stretch: 85%; }
+.dash .case-bar { padding: 12px 18px !important; }
+@media (min-width: 900px) {
+  .dash .case-bar { position: sticky; top: 72px; z-index: 5; border-radius: 999px; background: color-mix(in srgb, var(--card) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+}
+.dash .seg { border-radius: 999px; overflow: hidden; border-color: var(--card-line); }
+.dash .seg button + button { border-left-color: var(--card-line); }
+.dash .story { border-radius: 12px; background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.dash .kpi { border-top-color: var(--card-line); }
+.dash .kpi .value { font-size: 30px; font-stretch: 75%; font-weight: 800; }
+.dash .grid-2 > .panel { margin-bottom: 0; }
+
+/* ---------- folded notes ---------- */
+.dash details.more { margin-top: 14px; border-top: 1px solid var(--card-line); padding-top: 12px; }
+.dash details.more > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.dash details.more > summary::-webkit-details-marker { display: none; }
+.dash details.more > summary::before { content: "+"; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--card-line); font-weight: 500; transition: transform .3s; }
+.dash details.more[open] > summary::before { transform: rotate(45deg); }
+.dash details.more > summary:hover { color: var(--ink); }
+.dash details.more[open] > summary { margin-bottom: 10px; }
+.dash details.more .list, .dash details.more ol { font-size: 15px; color: var(--ink-2); }
+
+/* ---------- motion: cards rise in as they enter (set by site.js) ---------- */
+.dash .rise { opacity: 0; transform: translateY(44px); transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1); }
+.dash .rise.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .dash .rise { opacity: 1; transform: none; transition: none; } }

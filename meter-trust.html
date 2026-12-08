@@ -10,11 +10,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="assets/css/site.css">
-<script src="assets/js/site.js"></script>
+<link rel="stylesheet" href="assets/css/site.css?v=10">
+<link rel="stylesheet" href="assets/css/dash.css?v=10">
+<script src="assets/js/site.js?v=10"></script>
 <script src="assets/js/plotly.min.js" defer></script>
 </head>
-<body>
+<body class="dash">
 <nav class="nav" aria-label="Main">
   <div class="wrap">
     <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">DA</span><span class="brand-name">Damilola Adeniyi</span></a>
@@ -34,23 +35,24 @@
 <main class="wrap">
   <header class="page-head">
     <div class="crumbs"><a href="./">← Portfolio</a></div>
-    <p class="eyebrow">Distribution networks · smart metering</p>
-    <h1>meter-trust: is it the meter, or the load?</h1>
-    <p class="lede">When a smart meter suddenly shows less energy, the customer may really be using less, the meter may be broken, the data may have stopped arriving, or someone may have edited the numbers. On a head-end dashboard these can look the same. I rebuilt all four on a low-voltage feeder in pandapower and measured which checks can tell them apart.</p>
+    <span class="kind">Electrical · smart metering</span>
+    <h1>meter-trust</h1>
+    <p class="lede">A smart meter's reading drops. Is it the customer, a broken meter, lost data or an attacker? I rebuilt all four on a low-voltage feeder and tested which checks can tell them apart.</p>
     <div class="kpis" id="mt-kpis" style="margin-top:22px"></div>
-    <p class="muted small" style="margin-top:10px">A simulation on a public test grid (SimBench), not utility data. Code, data and the two-page report: <a href="https://github.com/oluwadamme/meter-trust">github.com/oluwadamme/meter-trust</a>.</p>
+    <div class="meta">
+      <div class="tags"><span>pandapower</span><span>SimBench</span><span>WLS state estimation</span><span>scikit-learn</span></div>
+      <a href="https://github.com/oluwadamme/meter-trust">Code and report</a>
+    </div>
+    <p class="note">Simulated on a public test grid (SimBench), not utility data.</p>
   </header>
 
-  <div class="callout" style="margin:22px 0 26px">
-    <b>Why I built it.</b> Two problems kept coming up in my metering field work: a meter that undercounted and a customer whose usage really dropped looked the same, and when a building's data gateway went down every meter behind it went silent at once. This study rebuilds both, and adds an attacker who edits readings so they still look physically correct.
-  </div>
 
   <!-- Scenario explorer -->
   <section class="panel" id="explorer" style="padding-top:22px">
     <div class="panel-head">
       <div>
-        <h3>Scenario explorer: replay one simulated day</h3>
-        <p class="sub">Pick a situation and a detector, then scrub through the day (15-minute steps). Each customer meter on the feeder shows what that detector concluded at that moment; the ringed meter is the one the event happened to.</p>
+        <h3>Replay one simulated day</h3>
+        <p class="sub">Pick a situation and a detector, then scrub the day. The ringed meter is the affected one.</p>
       </div>
     </div>
     <div class="controls">
@@ -75,36 +77,39 @@
       <input type="range" id="t-range" min="0" max="95" value="48" aria-label="Time of day">
     </div>
 
-    <h3 style="font-size:15px;margin:18px 0 6px">What each detector said about the affected meter, step by step</h3>
+    <h3 style="font-size:15px;margin:18px 0 6px">Every detector's verdict on that meter</h3>
     <div id="strip"></div>
     <div class="verdicts" id="verdicts"></div>
 
     <div class="grid-2" style="margin-top:22px; gap:18px">
       <div>
-        <h3 style="font-size:15px;margin:0">Meter reading: reported vs true</h3>
+        <h3 style="font-size:15px;margin:0">Reported vs true reading</h3>
         <p class="sub small" id="meter-sub" style="margin:2px 0 0"></p>
         <div class="chart short" id="c-meter"></div>
       </div>
       <div>
         <h3 style="font-size:15px;margin:0">Transformer energy balance</h3>
-        <p class="sub small" style="margin:2px 0 0">Power into the feeder at the transformer, minus the customer meters' total and the modelled losses (8-step mean). Positive means the meters under-report. Shaded: inside the alarm threshold.</p>
+        <p class="sub small" style="margin:2px 0 0">Positive = meters under-report. Shaded = no alarm.</p>
         <div class="chart short" id="c-balance"></div>
       </div>
     </div>
     <div style="margin-top:12px">
-      <h3 style="font-size:15px;margin:0">State estimation chi-square statistic J</h3>
-      <p class="sub small" style="margin:2px 0 0">The textbook bad-data test: an alarm when J exceeds the 95 % chi-square limit. It can say something is wrong, but on this feeder not which meter.</p>
+      <h3 style="font-size:15px;margin:0">State estimation: chi-square J</h3>
+      <p class="sub small" style="margin:2px 0 0">Says something is wrong, not which meter.</p>
       <div class="chart short" id="c-wls"></div>
     </div>
-    <p class="src">Episodes: the lowest-numbered test-week episode of each kind (<code>data/metertrust/episodes.json</code>, exported from meter-trust <span class="commit"></span>).</p>
+    <details class="more"><summary>More</summary>
+      <p class="sub small">Steps are 15 minutes. Energy balance: power into the feeder at the transformer, minus the customer meters' total and the modelled losses, as an 8-step mean. The chi-square test alarms when J exceeds its 95 % limit.</p>
+      <p class="src">Episodes: the lowest-numbered test-week episode of each kind (<code>data/metertrust/episodes.json</code>, exported from meter-trust <span class="commit"></span>).</p>
+    </details>
   </section>
 
   <!-- Scoreboard -->
   <section class="panel" id="scoreboard">
     <div class="panel-head">
       <div>
-        <h3>Scoreboard: share of events where the detector gave the right answer</h3>
-        <p class="sub">Right answer = the correct class given to an affected meter at least once after the event starts. The classifier learned from days 0–14 and set its alarm threshold on days 15–20, so it is only scored on the test days.</p>
+        <h3>Scoreboard</h3>
+        <p class="sub">Share of events each detector got right.</p>
       </div>
       <div class="seg" id="split-seg" role="group" aria-label="Episodes">
         <button data-v="test" aria-pressed="true">Test days 21–27</button>
@@ -112,20 +117,23 @@
       </div>
     </div>
     <div class="table-scroll" style="margin-top:12px"><table class="data" id="score-table"></table></div>
-    <p class="src" id="score-note"></p>
+    <details class="more"><summary>More</summary>
+      <p class="sub small">Right = the correct class given to an affected meter at least once after the event starts. The classifier learned from days 0–14 and set its alarm threshold on days 15–20, so it is scored on the test days only.</p>
+      <p class="src" id="score-note"></p>
+    </details>
   </section>
 
   <div class="grid-2" style="margin-bottom:22px">
     <section class="panel">
-      <h3>How big does a fake have to be?</h3>
-      <p class="sub">Consistent attacks, grouped by the size of the faked load change: share of attack steps flagged by each feeder-level test.</p>
+      <h3>How big must a fake be?</h3>
+      <p class="sub">Attack steps flagged, by size of the faked change.</p>
       <div class="legend" id="size-legend"></div>
       <div class="chart" id="c-size"></div>
       <p class="src" id="size-note"></p>
     </section>
     <section class="panel">
-      <h3>Winter vs summer with rooftop solar</h3>
-      <p class="sub">The same study on SimBench's 2034 version of the feeder in June, where power sometimes flows backwards through the transformer. Test-day detection rates.</p>
+      <h3>Winter vs summer solar</h3>
+      <p class="sub">SimBench's 2034 feeder in June, with reverse power flow. Test days.</p>
       <div class="legend" id="season-legend"></div>
       <div class="chart" id="c-season"></div>
       <p class="src">From <code>pipeline.summary</code> for the winter and summer_pv runs.</p>
@@ -133,34 +141,29 @@
   </div>
 
   <section class="panel">
-    <h3>How the detectors work</h3>
-    <div class="grid-2" style="margin-top:10px">
-      <ol style="margin:0;padding-left:20px;display:grid;gap:10px">
+    <h3>Method and limits</h3>
+    <details class="more"><summary>The four detectors</summary>
+      <ol>
         <li><b>WLS + chi-square + largest normalised residual.</b> The textbook check: if the state estimate does not fit the readings, raise an alarm and blame the reading that fits worst.</li>
         <li><b>Peer check.</b> What we did in the field: predict each customer from the 5 customers it usually tracks; if it drifts away for 2 hours, call it a meter fault.</li>
         <li><b>Peer check + energy balance.</b> When a meter drifts from its peers, ask the transformer whether the total still adds up. Yes: a real load change. No, and the meter reads low: a meter fault. No, and it reads high: an attack.</li>
         <li><b>Classifier.</b> Gradient-boosted trees on 14 features an operator would have (readings, timeliness, the transformer meter and the three checks' scores), held to the same false-alarm budget as the rules.</li>
       </ol>
-      <div>
-        <p class="sub" style="margin-top:0"><b>Limits, stated plainly.</b> One public feeder with synthetic customer variation; one event per day lasting to midnight; 5–8 events per type in the test days, so one event moves a test score by 12–20 points. The attacker is assumed unable to touch the transformer meter; if they could, nothing here would catch a consistent fake. Slow drift is hard for every detector.</p>
+    </details>
+    <details class="more"><summary>Limits</summary>
+      <p class="sub">One public feeder with synthetic customer variation; one event per day lasting to midnight; 5–8 events per type in the test days, so one event moves a test score by 12–20 points. The attacker is assumed unable to touch the transformer meter; if they could, nothing here would catch a consistent fake. Slow drift is hard for every detector.</p>
         <p class="sub">The transformer is the only meter that cross-checks the customers. That is why the textbook residual test can say something is wrong but not where, and why the energy balance is the piece that separates real load changes from broken meters.</p>
-      </div>
-    </div>
+    </details>
   </section>
 </main>
 
-<footer class="titleblock">
+<footer class="foot">
   <div class="wrap">
-    <div class="tb">
-      <div><span class="k">Drawn by</span><b>Damilola Adeniyi</b></div>
-      <div><span class="k">Sheet</span>meter-trust</div>
-      <div><span class="k">Back</span><a href="./">Portfolio</a></div>
-      <div class="wide"><span class="k">Next</span><a href="minigrid.html">Solar mini-grid for an off-grid Nigerian village →</a></div>
-      <div><span class="k">Year</span><span id="year">2026</span></div>
-    </div>
+    <span>© <span id="year">2026</span> Damilola Adeniyi</span>
+    <a href="minigrid.html">Next: Solar mini-grid →</a>
   </div>
 </footer>
 <div id="tip" role="tooltip" style="position:absolute;pointer-events:none;display:none;z-index:30;background:var(--surface);border:1px solid var(--axis);border-radius:8px;padding:6px 9px;font-size:13px;box-shadow:var(--shadow)"></div>
-<script src="assets/js/metertrust.js" defer></script>
+<script src="assets/js/metertrust.js?v=10" defer></script>
 </body>
 </html>

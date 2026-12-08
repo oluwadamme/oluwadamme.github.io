@@ -191,14 +191,15 @@ p { margin: 0 0 14px; }
 .band-accent a { color: var(--band-ink); }
 .band-accent .btn.primary { background: var(--band-ink); color: var(--band); border-color: var(--band-ink); }
 
-/* ---------- title block footer ---------- */
-.titleblock { padding: 28px 0 40px; }
-.tb { display: grid; grid-template-columns: 1.2fr 1fr 1fr 2.2fr 0.6fr; border: 1.5px solid var(--rule); }
-.tb > div { padding: 10px 14px; border-left: 1px solid var(--rule); font-size: 14.5px; line-height: 1.45; }
-.tb > div:first-child { border-left: 0; }
-.tb .k { display: block; font-size: 13px; color: var(--ink-3); }
-.tb b { font-stretch: 85%; font-weight: 750; font-size: 17px; }
-@media (max-width: 860px) { .tb { grid-template-columns: 1fr 1fr; } .tb > div { border-left: 0; border-top: 1px solid var(--rule); } .tb > div:nth-child(-n+2) { border-top: 0; } .tb > div:nth-child(even) { border-left: 1px solid var(--rule); } .tb > .wide { grid-column: 1 / -1; border-left: 0 !important; } }
+/* ---------- shared with the home page: colour marks, pills, footer ---------- */
+:root { --sw: #1f3fd1; --el: #b86a00; --el-mark: #f2a600; --card: #f4f5f7; --card-line: #e2e5ea; }
+:root[data-theme="dark"] { --sw: #7d97ff; --el: #ffb547; --el-mark: #ffb547; --card: #12151b; --card-line: #232833; }
+.kind { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--ink-2); padding: 4px 10px 4px 8px; border-radius: 999px; border: 1px solid var(--card-line); }
+.kind::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--hue); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.tags span { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--hue) 12%, transparent); color: var(--ink); }
+.foot { padding: 28px 0 40px; font-size: 14px; color: var(--ink-2); }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
 
 /* ---------- dashboards ---------- */
 .page-head { padding: 40px 0 8px; }
@@ -253,8 +254,6 @@ input[type="range"] { width: 100%; accent-color: var(--ink); }
 .kpi .value small { font-size: 14px; font-weight: 500; font-stretch: 100%; color: var(--ink-2); margin-left: 2px; }
 .kpi .delta { font-size: 13px; color: var(--ink-2); }
 
-.callout { border-left: 3px solid var(--accent); background: var(--accent-wash); padding: 12px 16px; font-size: 15.5px; margin: 12px 0; }
-.callout b { font-weight: 650; }
 
 table.data { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
 table.data th, table.data td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--grid); }
