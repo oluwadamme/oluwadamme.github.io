@@ -209,7 +209,7 @@
         what = ok ? `Right, at ${hhmm(first)}` : "Never right";
       }
       const icon = ok ? '<span class="ok" aria-hidden="true">✓</span>' : '<span class="bad" aria-hidden="true">✕</span>';
-      return `<div class="verdict" ${d === S.det ? 'style="border-color:var(--accent)"' : ""}><div class="who">${DET_LABEL[d]}</div><div class="what">${icon}${what}</div></div>`;
+      return `<div class="verdict" ${d === S.det ? 'style="border-color:var(--hi)"' : ""}><div class="who">${DET_LABEL[d]}</div><div class="what">${icon}${what}</div></div>`;
     }).join("");
   }
 
@@ -219,7 +219,7 @@
   function vlines(e) {
     const s = [];
     if (e.event_start != null) s.push({ type: "line", x0: e.event_start / 4, x1: e.event_start / 4, yref: "paper", y0: 0, y1: 1, line: { color: c("--ink-3"), width: 1 } });
-    s.push({ type: "line", x0: S.t / 4, x1: S.t / 4, yref: "paper", y0: 0, y1: 1, line: { color: c("--accent"), width: 2 } });
+    s.push({ type: "line", x0: S.t / 4, x1: S.t / 4, yref: "paper", y0: 0, y1: 1, line: { color: c("--hi"), width: 2 } });
     return s;
   }
   const STATIC = {};
@@ -233,13 +233,13 @@
       : `Meter ${m}${e.affected.length > 1 ? ` (first of ${e.affected.length} affected)` : ""}: active power (kW). Gaps are readings that never arrived.`;
     const evAnno = e.event_start != null ? [{ x: e.event_start / 4, y: 1, yref: "paper", text: "event starts", showarrow: false, xanchor: "left", xshift: 4, font: { size: 11, color: c("--ink-2") } }] : [];
     PF.plot("c-meter", [
-      { x: xs, y: tr(s.true_p_kw[m]), name: "True", mode: "lines", line: { color: c("--ink-3"), width: 2 }, hovertemplate: "True %{y:.2f} kW<extra></extra>" },
-      { x: xs, y: tr(s.reported_p_kw[m]), name: "Reported", mode: "lines", line: { color: c("--accent"), width: 2 }, connectgaps: false, hovertemplate: "Reported %{y:.2f} kW<extra></extra>" },
+      { x: xs, y: tr(s.true_p_kw[m]), name: "True", mode: "lines", line: { color: c("--quiet"), width: 2 }, hovertemplate: "True %{y:.2f} kW<extra></extra>" },
+      { x: xs, y: tr(s.reported_p_kw[m]), name: "Reported", mode: "lines", line: { color: c("--hi"), width: 2 }, connectgaps: false, hovertemplate: "Reported %{y:.2f} kW<extra></extra>" },
     ], PF.layout({ xaxis: { ...xaxis, hoverformat: "" }, yaxis: { title: { text: "kW" } }, hovermode: "x unified", shapes: vlines(e), annotations: evAnno, margin: { t: 16, b: 36 }, height: 230, showlegend: true, legend: { orientation: "h", x: 0, y: 1.18, font: { size: 12, color: c("--ink-2") } } }));
 
     const thr = s.balance_threshold_kw;
     STATIC["c-meter"] = [];
-    STATIC["c-balance"] = [{ type: "rect", xref: "paper", x0: 0, x1: 1, y0: -thr, y1: thr, fillcolor: c("--accent-wash"), line: { width: 0 }, layer: "below" }];
+    STATIC["c-balance"] = [{ type: "rect", xref: "paper", x0: 0, x1: 1, y0: -thr, y1: thr, fillcolor: c("--hi-wash"), line: { width: 0 }, layer: "below" }];
     STATIC["c-wls"] = [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: s.wls_chi2_limit, y1: s.wls_chi2_limit, line: { color: c("--critical"), width: 1 } }];
     PF.plot("c-balance", [
       { x: xs, y: s.balance_residual_kw, mode: "lines", line: { color: c("--ink"), width: 2 }, hovertemplate: "%{y:.2f} kW<extra></extra>", name: "Mismatch" },
@@ -313,7 +313,7 @@
   function renderSize() {
     const T = det.attack_size.table;
     const cats = T.map((r) => r.size_kw.replace("-inf", "+").replace("-", "–") + " kW");
-    const series = [["chi2", "WLS chi-square", "--ink-3"], ["balance", "Energy balance", "--accent"]];
+    const series = [["chi2", "WLS chi-square", "--quiet"], ["balance", "Energy balance", "--hi"]];
     document.getElementById("size-legend").innerHTML = series.map(([, n, v]) => `<span><i class="line" style="background:var(${v})"></i>${n}</span>`).join("");
     PF.plot("c-size", series.map(([key, name, v]) => ({
       x: cats, y: T.map((r) => r[key]), name, mode: "lines+markers", line: { color: c(v), width: 2 },
@@ -336,7 +336,7 @@
       ["Classifier: meter_fault events detected", "Classifier · meter fault"],
       ["Classifier: attack events detected", "Classifier · attack"],
     ].reverse();
-    const ser = [["Winter", W, "--ink-3"], ["Summer with rooftop PV", Su, "--accent"]];
+    const ser = [["Winter", W, "--quiet"], ["Summer with rooftop PV", Su, "--hi"]];
     document.getElementById("season-legend").innerHTML = ser.map(([n, , v]) => `<span><i style="background:var(${v})"></i>${n}</span>`).join("");
     PF.plot("c-season", [...ser].reverse().map(([name, src, v]) => ({
       type: "bar", orientation: "h", name, y: rows.map((r) => r[1]), x: rows.map((r) => src[r[0]]),

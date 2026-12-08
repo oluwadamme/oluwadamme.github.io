@@ -3,24 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Damilola Adeniyi · Electrical engineer</title>
-<meta name="description" content="Electrical engineer: smart metering, LV distribution networks and solar mini-grid design. Interactive results from a PyPSA mini-grid study and a pandapower LV-feeder study.">
-<meta property="og:title" content="Damilola Adeniyi · Electrical engineer">
-<meta property="og:description" content="Smart metering, LV networks and solar mini-grids. Explore the results of two power-system studies.">
-<meta name="color-scheme" content="light dark">
+<title>Damilola Adeniyi · Software and electrical engineer</title>
+<meta name="description" content="Damilola Adeniyi, software engineer and electrical engineer in Lagos: mobile apps for payments, .NET backends, smart metering, LV networks and solar mini-grids.">
+<meta property="og:title" content="Damilola Adeniyi · Software and electrical engineer">
+<meta property="og:description" content="Mobile apps for payments, and models of the networks that carry power.">
+<meta name="color-scheme" content="dark light">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css">
-<script src="assets/js/site.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="assets/css/site.css?v=9">
+<link rel="stylesheet" href="assets/css/home.css?v=9">
+<script src="assets/js/site.js?v=9"></script>
 </head>
-<body>
+<body class="home" data-mode="both">
 <nav class="nav" aria-label="Main">
   <div class="wrap">
     <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">DA</span><span class="brand-name">Damilola Adeniyi</span></a>
     <div class="nav-links">
-      <a href="minigrid.html">Mini-grid</a>
-      <a href="meter-trust.html">Meter-trust</a>
-      <a class="hide-sm" href="#field">Field work</a>
-      <a class="hide-sm" href="#contact">Contact</a>
+      <a href="#work">Work</a>
+      <a class="hide-sm" href="#about">About</a>
+      <a href="#contact">Contact</a>
       <button class="theme-btn" type="button" aria-label="Switch theme">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -30,165 +34,192 @@
 </nav>
 
 <main>
-<header class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Electrical engineer · Lagos, Nigeria</p>
-    <h1>Smart metering, LV networks and solar <span style="white-space:nowrap">mini-grids</span></h1>
-    <p class="lede">I'm Damilola Adeniyi, an electrical engineer (B.Sc. Electronic and Electrical Engineering, Obafemi Awolowo University, Second Class Upper) with four years of field work in smart metering. Below are two power-system studies you can explore hour by hour: a least-cost solar mini-grid for an off-grid Nigerian village, and a low-voltage feeder model that tells meter faults from real load changes.</p>
-    <div class="cta">
-      <a class="btn primary" href="minigrid.html">Explore the mini-grid
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn" href="meter-trust.html">Explore meter-trust</a>
-      <a class="btn" href="https://github.com/oluwadamme">GitHub</a>
-    </div>
-
-    <div class="tiles">
-      <div class="tile">
-        <p class="label">Solar + battery, delivered cost</p>
-        <div class="value num" id="t-lcoe">US$0.36<small>/kWh</small></div>
-        <p class="note">Least-cost design for 312 households, a health centre and a school (high-demand case). Diesel only: <span id="t-diesel">US$1.04–1.27</span>/kWh.</p>
-      </div>
-      <div class="tile">
-        <p class="label">Clinic and school supply at risk</p>
-        <div class="value num" id="t-hours">280–288<small>h/yr</small></div>
-        <p class="note">Hours a year a no-foresight check showed the optimised system would cut them. A <span id="t-backup">3–5 kW</span> backup generator closes the gap.</p>
-      </div>
-      <div class="tile">
-        <p class="label">Real load changes recognised</p>
-        <div class="value num" id="t-balance">48–81<small>%</small></div>
-        <p class="note">Correctly identified by a transformer energy-balance check I added. Without it, the peer comparison called these changes meter faults.</p>
+<header class="hero" id="top">
+  <canvas class="hero-gl" id="hero-gl" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <h1 class="hero-name" aria-label="Damilola Adeniyi"><span class="line">Damilola</span><span class="line">Adeniyi</span></h1>
+    <div class="hero-side">
+      <p class="hero-line">Software engineer and electrical engineer in Lagos. I ship mobile apps for payments and model the networks that carry power.</p>
+      <div class="breaker" role="group" aria-label="Show work by discipline">
+        <span class="breaker-thumb" aria-hidden="true"></span>
+        <button type="button" data-mode="sw" aria-pressed="false">Software</button>
+        <button type="button" data-mode="both" aria-pressed="true">Both</button>
+        <button type="button" data-mode="el" aria-pressed="false">Electrical</button>
       </div>
     </div>
   </div>
+  <a class="scroll-cue" href="#work" aria-label="Scroll to work"><span></span></a>
 </header>
 
-<section id="projects">
+<div class="ticker" aria-label="Tools">
+  <div class="ticker-row sw"><div class="ticker-track">
+    <span>Flutter</span><span>Dart</span><span>Kotlin</span><span>Jetpack Compose</span><span>Swift</span><span>C# / .NET</span><span>PostgreSQL</span><span>Redis</span><span>Docker</span><span>GitHub Actions</span><span>BLoC</span>
+  </div></div>
+  <div class="ticker-row el"><div class="ticker-track">
+    <span>PyPSA</span><span>pandapower</span><span>SimBench</span><span>WLS state estimation</span><span>PVGIS</span><span>Smart metering / AMI</span><span>Ansys HFSS</span><span>Python</span><span>scikit-learn</span><span>Jupyter</span>
+  </div></div>
+</div>
+
+<section class="work" id="work">
   <div class="wrap">
-    <div class="section-head"><h2>Power-system projects</h2><span class="muted small">Both open source, with code, data and write-ups</span></div>
-    <div class="cards">
-      <a class="card" href="minigrid.html">
-        <div class="thumb"><div id="thumb-minigrid" aria-hidden="true"></div></div>
-        <div class="tags"><span class="tag">PyPSA</span><span class="tag">8,760-hour LP</span><span class="tag">PVGIS</span><span class="tag">Techno-economics</span></div>
-        <h3>Solar mini-grid for an off-grid Nigerian village</h3>
-        <p>Least-cost sizing of solar PV, a lithium-ion battery, an inverter and a diesel generator for Umon South, Cross River State, with demand built from World Bank survey data. Then a check of the design without the optimiser's foresight, and sensitivity runs on fuel price, equipment cost, discount rate, reliability and growth.</p>
-        <span class="go">Open the dashboard →</span>
+    <div class="work-head">
+      <h2 class="reveal-words">Selected work</h2>
+      <p class="work-count" id="work-count" aria-live="polite"></p>
+    </div>
+    <div class="bento" id="bento">
+
+      <a class="card el s2 e2" data-d="el" href="meter-trust.html">
+        <span class="kind">Electrical</span>
+        <div class="viz viz-feeder" id="viz-feeder" aria-hidden="true"></div>
+        <div class="card-body">
+          <h3>meter-trust</h3>
+          <p>Is it the meter or the load? Four detectors on a simulated LV feeder.</p>
+          <div class="metric"><b class="num" id="t-balance">48–81</b><small>% of real load changes recognised by the balance check I added</small></div>
+        </div>
+        <span class="go">Explore the dashboard</span>
       </a>
-      <a class="card" href="meter-trust.html">
-        <div class="thumb"><div id="thumb-meter" aria-hidden="true"></div></div>
-        <div class="tags"><span class="tag">pandapower</span><span class="tag">WLS state estimation</span><span class="tag">SimBench</span><span class="tag">Smart metering</span></div>
-        <h3>meter-trust: meter faults vs real load changes</h3>
-        <p>A 0.4 kV SimBench feeder with AC power flow and weighted-least-squares state estimation. Simulated meter faults, communication loss, real load changes and false-data attacks, then compared four detectors on telling them apart.</p>
-        <span class="go">Open the dashboard →</span>
+
+      <div class="card sw" data-d="sw">
+        <span class="kind">Software</span>
+        <div class="viz viz-phone" aria-hidden="true"><div class="phone"><i></i><i></i><i></i><i></i></div></div>
+        <div class="card-body">
+          <h3>Nomba</h3>
+          <p class="when">Mobile engineer, Jul 2024 – now</p>
+          <p>Unblocked a payment integration and put transaction-critical paths under regression tests.</p>
+        </div>
+      </div>
+
+      <a class="card el e2" data-d="el" href="minigrid.html">
+        <span class="kind">Electrical</span>
+        <div class="viz viz-bars" id="viz-bars" aria-hidden="true"></div>
+        <div class="card-body">
+          <h3>Solar mini-grid</h3>
+          <p>Least-cost design for an off-grid village, all 8,760 hours.</p>
+          <div class="metric"><b class="num" id="t-lcoe">US$0.36</b><small>per kWh, against <span id="t-diesel">US$1.04–1.27</span> diesel-only</small></div>
+        </div>
+        <span class="go">Explore the dashboard</span>
       </a>
-    </div>
-  </div>
-</section>
 
-<section id="field">
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow">Field work</p>
-      <h2>Smart prepaid metering, Etrack Systems</h2>
-      <p class="muted" style="margin-top:8px">Electrical Engineer / Site Supervisor (part-time) · Lagos · Jan 2021 – May 2025</p>
-      <ul class="list" style="margin-top:20px">
-        <li>Supervised the installation and commissioning of about 100 smart electricity meters across residential, commercial and industrial buildings in Lagos State.</li>
-        <li>Tested metering units and the electrical installations behind them on site, and traced their faults to the cause.</li>
-        <li>Found why a shopping-mall tenant's month of credit was lasting over two months: a damaged meter giving false readings, identified by comparing the unit with its peer meters and its vending history.</li>
-        <li>Investigated a building-wide data outage: a connectivity failure at the site's data gateway left tenants' apps showing stale credit and blocked top-ups, while supply and meters were working normally.</li>
-        <li>Wrote Python libraries for two-way communication with the meters and real-time collection of consumption data; used a monitoring dashboard reporting consumption, power, current, voltage and frequency for each meter.</li>
-      </ul>
-    </div>
-    <div class="panel" style="margin-top:6px">
-      <h3>From site to simulation</h3>
-      <p class="muted" style="font-size:15px">The last two cases are why I built <a href="meter-trust.html">meter-trust</a>. A faulty meter and a real change in a customer's demand can look the same from the head-end; so can a dead gateway and a dead feeder. The study models both situations on a real-shaped LV feeder and measures which checks can tell them apart.</p>
-      <div class="kpis">
-        <div class="kpi"><div class="label">Meters commissioned</div><div class="value num">~100</div></div>
-        <div class="kpi"><div class="label">Building types</div><div class="value" style="font-size:16px;padding-top:5px">Residential, commercial, industrial</div></div>
+      <a class="card sw s2" data-d="sw" href="https://github.com/oluwadamme/BitRoute">
+        <span class="kind">Software</span>
+        <div class="viz viz-route" aria-hidden="true">
+          <svg viewBox="0 0 320 90" preserveAspectRatio="xMidYMid meet">
+            <path class="rl" d="M20 30 H300"/>
+            <g class="stops"><circle cx="20" cy="30" r="6"/><circle cx="90" cy="30" r="6"/><circle cx="160" cy="30" r="6"/><circle cx="230" cy="30" r="6"/><circle cx="300" cy="30" r="6"/></g>
+            <g class="st"><text x="20" y="14">A</text><text x="90" y="14">B</text><text x="160" y="14">C</text><text x="230" y="14">D</text><text x="300" y="14">E</text></g>
+            <rect class="seg s1" x="24" y="52" width="132" height="12" rx="6"/><rect class="seg s2" x="164" y="52" width="132" height="12" rx="6"/>
+            <rect class="seg s3" x="94" y="72" width="132" height="12" rx="6"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>BitRoute</h3>
+          <p>Seat booking for fixed-route transport: one seat sells to several passengers on legs that don't overlap.</p>
+          <div class="tags"><span>.NET</span><span>PostgreSQL</span><span>Redis</span><span>React</span></div>
+        </div>
+        <span class="go">Code and live demo</span>
+      </a>
+
+      <div class="card sw" data-d="sw">
+        <span class="kind">Software</span>
+        <div class="card-body">
+          <h3>Pay4me</h3>
+          <p class="when">Mobile engineer, Jan 2022 – Jul 2023</p>
+          <div class="metric big"><b class="num count" data-to="50000" data-fmt="k">50,000</b><small>+ users on the releases I managed, for cross-border payments</small></div>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
 
-<section id="research">
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow">Undergraduate research</p>
-      <h2>Multi-rectenna RF energy harvester</h2>
-      <p class="muted" style="margin-top:8px">B.Sc. thesis · Obafemi Awolowo University · Apr – Dec 2021</p>
-      <p style="margin-top:18px">I designed, simulated in Ansys HFSS and prototyped a harvester with three rectennas, each tuned to a different frequency, so that it collects ambient RF energy from more than one band. The prototype delivered up to 1 V for low-power electronics.</p>
-      <div class="tags"><span class="tag">Ansys HFSS</span><span class="tag">Antenna design</span><span class="tag">RF rectification</span><span class="tag">Prototyping</span></div>
-    </div>
-    <div class="panel" aria-label="Block diagram of the harvester">
-      <svg viewBox="0 0 420 200" role="img" aria-labelledby="rf-title" style="width:100%;height:auto">
-        <title id="rf-title">Three rectennas tuned to frequencies f1, f2 and f3 feed one DC output of up to 1 V</title>
-        <g font-family="system-ui, sans-serif" font-size="13">
-          <g fill="var(--surface-2)" stroke="var(--axis)">
-            <rect x="14" y="14" width="150" height="44" rx="9"/><rect x="14" y="78" width="150" height="44" rx="9"/><rect x="14" y="142" width="150" height="44" rx="9"/>
-            <rect x="262" y="70" width="144" height="60" rx="11" fill="var(--accent-wash)" stroke="var(--accent)"/>
-          </g>
-          <g fill="var(--ink)"><text x="30" y="41">Rectenna 1 · f₁</text><text x="30" y="105">Rectenna 2 · f₂</text><text x="30" y="169">Rectenna 3 · f₃</text>
-            <text x="276" y="96" font-weight="650">DC output</text><text x="276" y="116" fill="var(--ink-2)">up to 1 V</text></g>
-          <g stroke="var(--axis)" stroke-width="2" fill="none" stroke-linecap="round"><path d="M164 36 C 215 36 215 92 262 92"/><path d="M164 100 H 262"/><path d="M164 164 C 215 164 215 108 262 108"/></g>
-        </g>
-      </svg>
-      <p class="src">Block diagram of the design described in the thesis summary; not to scale.</p>
-    </div>
-  </div>
-</section>
-
-<section id="software">
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow">Software engineering</p>
-      <h2>Mobile engineer since 2022</h2>
-      <p style="margin-top:14px">Alongside the metering work I have built and shipped mobile software for payments and farm-operations monitoring. It is where my testing, fault-tracing and release discipline comes from, and why both studies above ship as reproducible code with checks built in.</p>
-    </div>
-    <div class="timeline">
-      <div class="tl-item"><div class="when">Jul 2024 – now</div><div><b>Mobile Engineer</b>, Nomba Financial Services<br><span class="muted small">Found and fixed a fault in the payment-integration layer that had blocked an external integration; added automated regression tests for transaction-critical paths.</span></div></div>
-      <div class="tl-item"><div class="when">Jul 2023 – Jun 2024</div><div><b>Lead Mobile Engineer</b>, AirSmat<br><span class="muted small">Technical lead for a farm operations-monitoring app; after I introduced fault reporting and usage monitoring, production defects fell 40 % in three months.</span></div></div>
-      <div class="tl-item"><div class="when">Jan 2022 – Jul 2023</div><div><b>Mobile Engineer</b>, Pay4me Inc.<br><span class="muted small">Client software for a cross-border payment system; managed releases to more than 50,000 users.</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="education">
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow">Education</p>
-      <h2>B.Sc. Electronic and Electrical Engineering</h2>
-      <p class="muted" style="margin-top:8px">Obafemi Awolowo University, Ile-Ife · 2016 – 2022</p>
-      <p style="margin-top:14px">Second Class Upper, CGPA 4.31/5.00. Teaching Assistant in the Department of Electronic and Electrical Engineering (Jan – Mar 2021).</p>
-      <p class="muted small">Certificates: Trade Test Certificate, Federal Ministry of Works and Labour, Nigeria (2023) · Electric Power Systems, University at Buffalo, online (2020).</p>
-    </div>
-    <div>
-      <h3>Tools used in the work on this site</h3>
-      <div class="tags" style="margin-top:10px">
-        <span class="tag">PyPSA + HiGHS</span><span class="tag">pandapower</span><span class="tag">SimBench</span><span class="tag">PVGIS</span><span class="tag">WLS state estimation</span><span class="tag">scikit-learn</span><span class="tag">Python · pandas · NumPy</span><span class="tag">Jupyter</span><span class="tag">Ansys HFSS</span><span class="tag">Smart metering / AMI</span><span class="tag">Git</span>
+      <div class="card sw" data-d="sw">
+        <span class="kind">Software</span>
+        <div class="card-body">
+          <h3>AirSmat</h3>
+          <p class="when">Lead mobile engineer, Jul 2023 – Jun 2024</p>
+          <div class="metric big"><b class="num count" data-to="40">40</b><small>% fewer production defects in three months, after I added fault reporting and usage monitoring</small></div>
+        </div>
       </div>
+
+      <a class="card sw" data-d="sw" href="https://github.com/oluwadamme/SchoolMaster">
+        <span class="kind">Software</span>
+        <div class="viz viz-layers" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="card-body">
+          <h3>SchoolMaster</h3>
+          <p>Multi-tenant school API: tenant-scoped data, role-based access, tested against real Postgres.</p>
+          <div class="tags"><span>.NET</span><span>EF Core</span><span>Hangfire</span><span>Docker</span></div>
+        </div>
+        <span class="go">Code and live API</span>
+      </a>
+
+      <div class="card el" data-d="el">
+        <span class="kind">Electrical</span>
+        <div class="viz viz-meter" aria-hidden="true"><div class="meter"><span class="lcd"></span><span class="led"></span></div></div>
+        <div class="card-body">
+          <h3>Etrack smart metering</h3>
+          <p class="when">Site supervisor (part-time), 2021 – 2025</p>
+          <div class="metric"><b class="num">~100</b><small>smart prepaid meters installed, tested and fault-traced across Lagos</small></div>
+        </div>
+      </div>
+
+      <a class="card sw" data-d="sw" href="https://github.com/oluwadamme/accidetector">
+        <span class="kind">Software</span>
+        <div class="viz viz-alert" aria-hidden="true"><div class="phone sm"><b></b></div><span class="ring"></span><span class="ring r2"></span></div>
+        <div class="card-body">
+          <h3>Accidetector</h3>
+          <p>Accident-detection app, built in Flutter and rebuilt in Jetpack Compose.</p>
+        </div>
+        <span class="go">Code</span>
+      </a>
+
+      <div class="card el" data-d="el">
+        <span class="kind">Electrical</span>
+        <div class="viz viz-rf" aria-hidden="true">
+          <svg viewBox="0 0 200 90"><g class="ant"><path d="M40 80 V40 M28 24 L40 40 L52 24"/><path d="M100 80 V40 M88 24 L100 40 L112 24"/><path d="M160 80 V40 M148 24 L160 40 L172 24"/></g>
+            <g class="waves"><path d="M28 14 q12 -10 24 0"/><path d="M88 14 q12 -10 24 0"/><path d="M148 14 q12 -10 24 0"/></g></svg>
+        </div>
+        <div class="card-body">
+          <h3>RF energy harvester</h3>
+          <p class="when">B.Sc. thesis, 2021</p>
+          <div class="metric"><b class="num">1 V</b><small>from three rectennas, each tuned to a different band</small></div>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
 
-<section id="contact">
+<section class="about" id="about">
   <div class="wrap">
-    <div class="section-head"><h2>Contact</h2></div>
-    <p class="prose muted">Open to electrical engineering roles in power systems, distribution, metering and solar. The quickest way to reach me is email.</p>
+    <p class="statement" id="statement">Two disciplines, one habit: find the fault, prove the fix, ship it.</p>
+    <dl class="facts">
+      <div><dt>Based in</dt><dd>Lagos, Nigeria</dd></div>
+      <div><dt>Degree</dt><dd>B.Sc. Electronic and Electrical Engineering, Obafemi Awolowo University, Second Class Upper</dd></div>
+      <div><dt>Software</dt><dd>Mobile engineer since 2022</dd></div>
+      <div><dt>Field</dt><dd>Smart-metering site work, 2021 – 2025</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="contact-big"><span class="line">Let's build</span><span class="line">something that works.</span></h2>
     <div class="contact-row">
-      <a class="btn primary" href="mailto:adeniyidamilola246@gmail.com">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>adeniyidamilola246@gmail.com</a>
-      <a class="btn" href="https://www.linkedin.com/in/adeniyi-damilola-01">LinkedIn</a>
-      <a class="btn" href="https://github.com/oluwadamme">GitHub</a>
+      <a class="btn primary magnetic" href="mailto:adeniyidamilola246@gmail.com">adeniyidamilola246@gmail.com</a>
+      <a class="btn magnetic" href="https://www.linkedin.com/in/adeniyi-damilola-01">LinkedIn</a>
+      <a class="btn magnetic" href="https://github.com/oluwadamme">GitHub</a>
     </div>
   </div>
 </section>
 </main>
 
-<footer>
+<footer class="foot">
   <div class="wrap">
     <span>© <span id="year">2026</span> Damilola Adeniyi</span>
-    <span>Every figure on the project pages is read from data exported from the projects' own results: see <a href="https://github.com/oluwadamme/oluwadamme.github.io/tree/main/data">data</a> and <a href="https://github.com/oluwadamme/oluwadamme.github.io/tree/main/tools">tools</a>.</span>
+    <span>Figures on the project pages are read from the projects' own <a href="https://github.com/oluwadamme/oluwadamme.github.io/tree/main/data">data</a>.</span>
   </div>
 </footer>
-<script src="assets/js/home.js" defer></script>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script type="module" src="assets/js/home.js?v=9"></script>
 </body>
 </html>

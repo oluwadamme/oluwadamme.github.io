@@ -7,6 +7,9 @@
 <meta name="description" content="A 0.4 kV SimBench feeder with pandapower power flow and WLS state estimation: which checks can tell a meter fault from a real load change, a communication loss or a false-data attack?">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
 <script src="assets/js/site.js"></script>
 <script src="assets/js/plotly.min.js" defer></script>
@@ -18,7 +21,7 @@
     <div class="nav-links">
       <a href="minigrid.html">Mini-grid</a>
       <a href="meter-trust.html" aria-current="page">Meter-trust</a>
-      <a class="hide-sm" href="./#field">Field work</a>
+      <a class="hide-sm" href="./#work">Work</a>
       <a class="hide-sm" href="./#contact">Contact</a>
       <button class="theme-btn" type="button" aria-label="Switch theme">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -146,10 +149,15 @@
   </section>
 </main>
 
-<footer>
+<footer class="titleblock">
   <div class="wrap">
-    <span>© <span id="year">2026</span> Damilola Adeniyi</span>
-    <span><a href="minigrid.html">Next: solar mini-grid →</a></span>
+    <div class="tb">
+      <div><span class="k">Drawn by</span><b>Damilola Adeniyi</b></div>
+      <div><span class="k">Sheet</span>meter-trust</div>
+      <div><span class="k">Back</span><a href="./">Portfolio</a></div>
+      <div class="wide"><span class="k">Next</span><a href="minigrid.html">Solar mini-grid for an off-grid Nigerian village →</a></div>
+      <div><span class="k">Year</span><span id="year">2026</span></div>
+    </div>
   </div>
 </footer>
 <div id="tip" role="tooltip" style="position:absolute;pointer-events:none;display:none;z-index:30;background:var(--surface);border:1px solid var(--axis);border-radius:8px;padding:6px 9px;font-size:13px;box-shadow:var(--shadow)"></div>

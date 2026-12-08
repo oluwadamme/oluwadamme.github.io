@@ -4,7 +4,7 @@
   const KEY = "theme";
   const stored = localStorage.getItem(KEY);
   const osDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  root.dataset.theme = stored || (osDark ? "dark" : "light");
+  root.dataset.theme = stored || "dark"; void osDark;
 
   const listeners = [];
   const PF = (window.PF = {

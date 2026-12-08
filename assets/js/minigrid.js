@@ -58,7 +58,7 @@
     ].reverse();
     PF.plot("c-lcoe", [{
       type: "bar", orientation: "h", y: bars.map((b) => b[0]), x: bars.map((b) => b[1]), width: 0.5,
-      marker: { color: bars.map((b) => (b[3] ? c("--accent") : c("--ink-3"))) },
+      marker: { color: bars.map((b) => (b[3] ? c("--hi") : c("--quiet"))) },
       text: bars.map((b) => `${usd(b[1])} · ${ngn(b[2])}`), textposition: "outside", cliponaxis: false,
       textfont: { color: c("--ink"), size: 12.5 }, hovertemplate: "%{y}: $%{x:.3f}/kWh<extra></extra>",
     }], PF.layout({ xaxis: { title: { text: "US$ per kWh delivered" }, range: [0, Math.max(...bars.map((b) => b[1])) * 1.75], tickformat: ".2f" }, yaxis: { ticks: "", showline: false }, height: 250, margin: { l: 10, r: 10 } }));
@@ -80,7 +80,7 @@
     else {
       items.sort((a, b) => a[1] - b[1]);
       PF.plot(el, [{
-        type: "bar", orientation: "h", y: items.map((i) => i[0]), x: items.map((i) => i[1]), width: 0.5, marker: { color: c("--accent") },
+        type: "bar", orientation: "h", y: items.map((i) => i[0]), x: items.map((i) => i[1]), width: 0.5, marker: { color: c("--hi") },
         text: items.map((i) => `$${PF.fmt(i[1], 0)}`), textposition: "outside", cliponaxis: false, textfont: { color: c("--ink"), size: 12.5 },
         hovertemplate: "%{y}: $%{x:,.0f} a year (%{customdata:.0%})<extra></extra>", customdata: items.map((i) => i[1] / tot),
       }], PF.layout({ xaxis: { title: { text: "US$ per year" }, range: [0, items[items.length - 1][1] * 1.3], tickformat: ",.0f" }, yaxis: { ticks: "", showline: false }, height: 250, margin: { l: 10, r: 10 } }));
@@ -217,7 +217,7 @@
     ];
     document.getElementById("foresight-table").innerHTML =
       `<thead><tr><th>Operation</th><th>Clinic &amp; school cut (h/yr)</th><th>Households' energy not served</th><th>Diesel (L/yr)</th><th>Delivered cost per kWh</th><th style="text-align:left">Note</th></tr></thead><tbody>` +
-      rows.map((x) => `<tr${x[6] ? ' style="background:var(--accent-wash)"' : ""}><td>${x[6] ? "<b>" + x[0] + "</b>" : x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td><td>${x[4]}</td><td style="text-align:left" class="muted">${x[5]}</td></tr>`).join("") + "</tbody>";
+      rows.map((x) => `<tr${x[6] ? ' style="background:var(--hi-wash)"' : ""}><td>${x[6] ? "<b>" + x[0] + "</b>" : x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td><td>${x[4]}</td><td style="text-align:left" class="muted">${x[5]}</td></tr>`).join("") + "</tbody>";
     document.getElementById("foresight-src").innerHTML = `The reserve is the smallest share of battery capacity, kept for the clinic and school, that cuts them in zero hours. Source: <code>model.reserve_vs_backup</code>, village-minigrid @ ${commit}. The final design's cost per kWh (${usd(f.lcoe_delivered_usd_kwh)}) is the backup row.`;
   }
 
@@ -242,10 +242,10 @@
   function renderDiesel() {
     const R = rowsFor("diesel $/L"), D = sens.diesel_only.filter((r) => r.demand === S.demand).sort((a, b) => a.value - b.value);
     const fuel = sum.costs.fuel_usd_per_l;
-    document.getElementById("diesel-legend").innerHTML = `<span><i class="line" style="background:var(--accent)"></i>Least-cost design at that price</span><span><i class="line" style="background:var(--s-diesel)"></i>Diesel only</span>`;
+    document.getElementById("diesel-legend").innerHTML = `<span><i class="line" style="background:var(--hi)"></i>Least-cost design at that price</span><span><i class="line" style="background:var(--s-diesel)"></i>Diesel only</span>`;
     PF.plot("c-diesel", [
       { x: D.map((r) => r.value), y: D.map((r) => r.lcoe_delivered_usd_kwh), name: "Diesel only", mode: "lines+markers", line: { color: c("--s-diesel"), width: 2 }, marker: { size: 8, color: c("--s-diesel"), line: { color: c("--surface"), width: 2 } }, hovertemplate: "Diesel only at $%{x:.2f}/L: $%{y:.2f}/kWh<extra></extra>" },
-      { x: R.map((r) => +r.value), y: R.map((r) => r.lcoe_delivered_usd_kwh), name: "Least-cost design", mode: "lines+markers", line: { color: c("--accent"), width: 2 }, marker: { size: 8, color: c("--accent"), line: { color: c("--surface"), width: 2 } },
+      { x: R.map((r) => +r.value), y: R.map((r) => r.lcoe_delivered_usd_kwh), name: "Least-cost design", mode: "lines+markers", line: { color: c("--hi"), width: 2 }, marker: { size: 8, color: c("--hi"), line: { color: c("--surface"), width: 2 } },
         customdata: R.map((r) => [r.pv_kwp, r.battery_kwh, r.main_diesel_kw]), hovertemplate: "Least-cost at $%{x:.2f}/L: $%{y:.2f}/kWh<br>%{customdata[0]:.0f} kWp · %{customdata[1]:.0f} kWh · %{customdata[2]:.0f} kW main generator<extra></extra>" },
     ], PF.layout({ height: 300, hovermode: "closest", xaxis: { title: { text: "diesel delivered to the village, US$ per litre" }, tickformat: ".2f" }, yaxis: { title: { text: "US$ per kWh delivered" }, rangemode: "tozero", tickformat: ".2f" },
       shapes: [{ type: "line", x0: fuel, x1: fuel, yref: "paper", y0: 0, y1: 1, line: { color: c("--ink-3"), width: 1 } }],
@@ -261,7 +261,7 @@
     }).sort((a, z) => (a.hi - a.lo) - (z.hi - z.lo));
     const lab = (x) => `${SWEEP_NAME[x.sw]}<br><span style="font-size:11px">${vLabel(x.sw, x.R[0].value)} – ${vLabel(x.sw, x.R[x.R.length - 1].value)}</span>`;
     PF.plot("c-tornado", [{
-      type: "bar", orientation: "h", base: bars.map((x) => x.lo), x: bars.map((x) => x.hi - x.lo), y: bars.map(lab), width: 0.5, marker: { color: c("--accent") },
+      type: "bar", orientation: "h", base: bars.map((x) => x.lo), x: bars.map((x) => x.hi - x.lo), y: bars.map(lab), width: 0.5, marker: { color: c("--hi") },
       customdata: bars.map((x) => [x.lo, x.hi]), hovertemplate: "$%{customdata[0]:.3f} – $%{customdata[1]:.3f} per kWh<extra></extra>",
     }], PF.layout({ height: 350, xaxis: { title: { text: "US$ per kWh delivered" }, tickformat: ".2f" }, yaxis: { ticks: "", showline: false, tickfont: { size: 12 } }, margin: { l: 10, r: 10, t: 26 },
       shapes: [{ type: "line", x0: b, x1: b, yref: "paper", y0: 0, y1: 1, line: { color: c("--ink"), width: 1.5 } }],
@@ -312,10 +312,10 @@
     const hh = Array(24).fill(0), cr = Array(24).fill(0);
     for (let i = 0; i < 8760; i++) { hh[i % 24] += s.load_hh[i] / 365; cr[i % 24] += s.load_crit[i] / 365; }
     const hrs = Array.from({ length: 24 }, (_, i) => i);
-    document.getElementById("demand-legend").innerHTML = `<span><i class="line" style="background:var(--ink-2)"></i>Households</span><span><i class="line" style="background:var(--accent)"></i>Health centre + school</span>`;
+    document.getElementById("demand-legend").innerHTML = `<span><i class="line" style="background:var(--quiet)"></i>Households</span><span><i class="line" style="background:var(--hi)"></i>Health centre + school</span>`;
     PF.plot("c-demand", [
-      { x: hrs, y: hh, mode: "lines", line: { color: c("--ink-2"), width: 2, shape: "hv" }, name: "Households", hovertemplate: "%{x}:00 households %{y:.1f} kW<extra></extra>" },
-      { x: hrs, y: cr, mode: "lines", line: { color: c("--accent"), width: 2, shape: "hv" }, name: "Health centre + school", hovertemplate: "%{x}:00 clinic + school %{y:.1f} kW<extra></extra>" },
+      { x: hrs, y: hh, mode: "lines", line: { color: c("--quiet"), width: 2, shape: "hv" }, name: "Households", hovertemplate: "%{x}:00 households %{y:.1f} kW<extra></extra>" },
+      { x: hrs, y: cr, mode: "lines", line: { color: c("--hi"), width: 2, shape: "hv" }, name: "Health centre + school", hovertemplate: "%{x}:00 clinic + school %{y:.1f} kW<extra></extra>" },
     ], PF.layout({ height: 260, hovermode: "x unified", xaxis: { tickvals: [0, 6, 12, 18, 23], ticktext: ["00:00", "06:00", "12:00", "18:00", "23:00"] }, yaxis: { title: { text: "kW (yearly average)" }, rangemode: "tozero" } }));
     const k = sum.costs.components, C = sum.costs;
     document.getElementById("cost-table").innerHTML = `<thead><tr><th>Item</th><th>Cost</th><th>Life</th><th>Annualised</th></tr></thead><tbody>

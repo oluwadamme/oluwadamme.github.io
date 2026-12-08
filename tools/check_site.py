@@ -34,8 +34,6 @@ rules = list(mg["rule"].values())
 tiles = {
     "t-lcoe": "US$" + rng([r["lcoe_delivered_usd_kwh"] for r in mg["final"] if "demand high" in r["case"]], 2),
     "t-diesel": "US$" + rng([r["lcoe_usd_kwh"] for r in mg["main"] if r["design"] == "diesel_only"], 2),
-    "t-hours": rng([r["plain_rule_critical_hours_cut"] for r in rules], 0),
-    "t-backup": rng([r["backup_kw"] for r in rules], 0) + " kW",
     "t-balance": rng([r["detected"] * 100 for r in det["all"]["balance"] if r["cls"] == "load_change"], 0),
 }
 for tid, want in tiles.items():
@@ -99,6 +97,7 @@ SOURCES = {  # number as written -> where it comes from
     "2034": "meter-trust README: SimBench 2034 feeder", "0.36": "tile fallback (checked above)", "1.04": "tile fallback", "1.27": "tile fallback",
     "280": "tile fallback", "288": "tile fallback", "3": "tile fallback (3-5 kW) / CV: three rectennas", "48": "tile fallback", "81": "tile fallback",
     "00": "clock placeholder 00:00, replaced by JS",
+    "41": "feeder.json customers per gateway, summed (checked above)", "400": "feeder.json trafo sn_mva (checked above)",
 }
 for page in ("index.html", "minigrid.html", "meter-trust.html"):
     p = Text(); p.feed((ROOT / page).read_text())
