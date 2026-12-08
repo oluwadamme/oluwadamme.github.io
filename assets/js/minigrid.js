@@ -39,6 +39,13 @@
   /* ---------- final design KPIs + cost charts ---------- */
   function renderDesign() {
     const f = final(), r = rule();
+    // Why the two solar bars match: given the option, the optimiser builds (almost) no generator.
+    const hy = main("hybrid"), run = sum.costs.components.genset.run_cost_per_kwh;
+    const built = hy.diesel_kw < 0.005 ? "none" : `only ${PF.fmt(hy.diesel_kw, 2)} kW`;
+    document.getElementById("lcoe-note").textContent =
+      `Solar + battery and solar + battery + diesel cost the same: allowed a diesel generator, the optimiser builds ${built}, ` +
+      `because generator power costs about ${usd(run)} per kWh to run. The final design's small backup generator ` +
+      `(${usd(f.backup_capital_usd_yr + f.diesel_running_usd_yr, 0)} a year) only keeps the clinic and school on.`;
     document.getElementById("design-kpis").innerHTML = [
       ["Solar PV", PF.fmt(f.pv_kwp, 0), "kWp"],
       ["Li-ion battery", PF.fmt(f.battery_kwh, 0), "kWh"],
